@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common USB Serial Vendor IDs (FTDI, Silicon Labs CP210x, CH340, CDC ACM / Arduino / Raspberry Pi Pico) -->
+    <usb-device vendor-id="1027" /> <!-- FTDI -->
+    <usb-device vendor-id="4292" /> <!-- CP210x -->
+    <usb-device vendor-id="1659" /> <!-- PL2303 -->
+    <usb-device vendor-id="6790" /> <!-- CH340 -->
+    <usb-device vendor-id="9025" /> <!-- Arduino -->
+    <usb-device vendor-id="11914" /> <!-- Raspberry Pi Pico -->
+</resources>
