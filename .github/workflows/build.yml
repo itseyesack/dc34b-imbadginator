@@ -53,3 +53,19 @@ jobs:
         with:
           name: dc34b-imbadginator-release
           path: app/build/outputs/apk/release/app-release.apk
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: app/build/outputs/apk/release/app-release.apk
+          tag_name: release-${{ github.sha }}
+          name: DC34 Imbadginator (${{ github.sha }})
+          body: |
+            Automated Release for commit `${{ github.sha }}`.
+
+            - **App Name**: DC34 Imbadginator
+            - **Developer**: itseyesack (development assisted by Gemini 3.6 Flash)
+            - **Binary**: `app-release.apk` (Signed Release APK)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
